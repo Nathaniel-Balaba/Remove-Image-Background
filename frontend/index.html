@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Background Remover — Remove Image Background in Seconds</title>
+    <meta name="description"
+        content="Upload your image and get a transparent background instantly. No design skills needed. Free to try — powered by AI." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="AI Background Remover" />
+    <meta property="og:description"
+        content="Remove image backgrounds instantly with AI. Download transparent PNG in seconds." />
+    <meta property="og:type" content="website" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css" />
+</head>
+
+<body>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                <span class="logo-text">BG<span class="logo-accent">Remover</span></span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" class="nav-link">Home</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+                <div class="auth-buttons" id="authButtons">
+                    <button class="btn btn-ghost" id="loginBtn">Log in</button>
+                    <button class="btn btn-primary" id="signupBtn">Sign up free</button>
+                </div>
+                <div class="user-menu hidden" id="userMenu">
+                    <button class="btn btn-ghost btn-sm" id="logoutBtn">Logout</button>
+                </div>
+                <button class="hamburger" id="hamburger" aria-label="Open menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-blobs">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fa-solid fa-sparkles"></i> AI-Powered · Instant · Free
+            </div>
+            <h1 class="hero-title">Remove Image Background<br /><span class="gradient-text">in Seconds</span></h1>
+            <p class="hero-subtitle">Upload your image and get a transparent background instantly.<br
+                    class="hide-mobile" />No design skills needed — just pure AI magic.</p>
+            <div class="hero-cta">
+                <button class="btn btn-primary btn-lg" id="heroUploadBtn">
+                    <i class="fa-solid fa-upload"></i> Upload Image
+                </button>
+                <button class="btn btn-outline btn-lg" id="learnMoreBtn">
+                    <i class="fa-solid fa-play"></i> See how it works
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><strong>10M+</strong><span>Images processed</span></div>
+                <div class="stat-divider"></div>
+                <div class="stat"><strong>5s</strong><span>Average removal time</span></div>
+                <div class="stat-divider"></div>
+                <div class="stat"><strong>100%</strong><span>Transparent PNG</span></div>
+            </div>
+        </div>
+        <div class="hero-scroll-hint">
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- ========== UPLOAD & PROCESSING SECTION ========== -->
+    <section class="upload-section" id="uploadSection">
+        <div class="container">
+            <div class="section-header">
+                <h2>Try It Now — <span class="gradient-text">It's Free</span></h2>
+                <p>Drop your image below and watch the magic happen</p>
+            </div>
+
+
+            <!-- Main glass card -->
+            <div class="glass-card upload-card">
+                <!-- Drop Zone -->
+                <div class="drop-zone" id="dropZone">
+                    <div class="drop-zone-inner" id="dropZoneInner">
+                        <div class="drop-icon">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <h3 class="drop-title">Drag & Drop your image here</h3>
+                        <p class="drop-subtitle">or click to browse files</p>
+                        <p class="drop-meta">Supports JPG, JPEG, PNG · Max 5MB</p>
+                        <label for="fileInput" class="btn btn-primary btn-upload">
+                            <i class="fa-solid fa-folder-open"></i> Browse Files
+                        </label>
+                        <input type="file" id="fileInput" accept=".jpg,.jpeg,.png" class="file-input-hidden" />
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div class="processing-overlay hidden" id="processingOverlay">
+                    <div class="spinner-container">
+                        <div class="spinner-ring"></div>
+                        <div class="spinner-ring ring-2"></div>
+                        <div class="spinner-ring ring-3"></div>
+                    </div>
+                    <p class="processing-text">Removing background with AI...</p>
+                    <div class="processing-bar">
+                        <div class="processing-bar-fill" id="processingBarFill"></div>
+                    </div>
+                </div>
+
+                <!-- Preview Section -->
+                <div class="preview-section hidden" id="previewSection">
+                    <!-- Controls row -->
+                    <div class="preview-controls">
+                        <div class="control-group">
+                            <label class="control-label"><i class="fa-solid fa-palette"></i> Background color</label>
+                            <div class="color-options">
+                                <button class="color-swatch active" data-color="transparent" title="Transparent"
+                                    style="background: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22><rect width=%226%22 height=%226%22 fill=%22%23ccc%22/><rect x=%226%22 width=%226%22 height=%226%22 fill=%22%23fff%22/><rect y=%226%22 width=%226%22 height=%226%22 fill=%22%23fff%22/><rect x=%226%22 y=%226%22 width=%226%22 height=%226%22 fill=%22%23ccc%22/></svg>')"></button>
+                                <button class="color-swatch" data-color="#ffffff"
+                                    style="background:#ffffff; border: 1px solid #e0e0e0;" title="White"></button>
+                                <button class="color-swatch" data-color="#000000" style="background:#000000;"
+                                    title="Black"></button>
+                                <button class="color-swatch" data-color="#f87171" style="background:#f87171;"
+                                    title="Red"></button>
+                                <button class="color-swatch" data-color="#60a5fa" style="background:#60a5fa;"
+                                    title="Blue"></button>
+                                <button class="color-swatch" data-color="#34d399" style="background:#34d399;"
+                                    title="Green"></button>
+                                <button class="color-swatch" data-color="#a78bfa" style="background:#a78bfa;"
+                                    title="Purple"></button>
+                                <label class="color-swatch color-picker-btn" title="Custom color">
+                                    <i class="fa-solid fa-plus"></i>
+                                    <input type="color" id="customColorPicker"
+                                        style="position:absolute;opacity:0;width:0;height:0;" />
+                                </label>
+                            </div>
+                        </div>
+                        <button class="btn btn-ghost btn-sm" id="resetBtn">
+                            <i class="fa-solid fa-rotate-left"></i> Reset
+                        </button>
+                    </div>
+
+                    <!-- Before / After Images -->
+                    <div class="preview-grid">
+                        <div class="preview-card">
+                            <div class="preview-label">Original</div>
+                            <div class="preview-img-wrap checkered">
+                                <img id="originalImg" src="" alt="Original image" />
+                            </div>
+                        </div>
+                        <div class="preview-divider">
+                            <div class="preview-arrow"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        </div>
+                        <div class="preview-card result-card">
+                            <div class="preview-label">Processed</div>
+                            <div class="preview-img-wrap checkered" id="resultImgWrap">
+                                <img id="resultImg" src="" alt="Processed image with transparent background" />
+                                <canvas id="resultCanvas" class="hidden"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Download row -->
+                    <div class="download-row">
+                        <button class="btn btn-success btn-lg" id="downloadBtn">
+                            <i class="fa-solid fa-download"></i> Download PNG
+                        </button>
+                        <button class="btn btn-outline btn-lg" id="newImageBtn">
+                            <i class="fa-solid fa-plus"></i> New Image
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FEATURES ========== -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose <span class="gradient-text">BGRemover?</span></h2>
+                <p>Everything you need to create perfect cutouts</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>Instant Processing</h3>
+                    <p>Our AI removes backgrounds in under 5 seconds, no matter the complexity.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-gem"></i></div>
+                    <h3>HD Quality Output</h3>
+                    <p>Get pixel-perfect transparent PNG files with clean edges every time.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-palette"></i></div>
+                    <h3>Custom Backgrounds</h3>
+                    <p>Replace the background with any solid color or keep it transparent.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Secure & Private</h3>
+                    <p>Your images are processed securely and never shared with third parties.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                    <h3>Works Everywhere</h3>
+                    <p>Fully responsive — use it on desktop, tablet, or mobile with ease.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                    <h3>Image History</h3>
+                    <p>Sign in to access your previous 20 processed images at any time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== HOW IT WORKS ========== -->
+    <section class="how-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It <span class="gradient-text">Works</span></h2>
+                <p>Three simple steps to a clean cutout</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon"><i class="fa-solid fa-upload"></i></div>
+                    <h3>Upload</h3>
+                    <p>Drag & drop or click to upload any JPG or PNG image up to 5MB.</p>
+                </div>
+                <div class="step-connector"><i class="fa-solid fa-arrow-right"></i></div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon"><i class="fa-solid fa-robot"></i></div>
+                    <h3>AI Processes</h3>
+                    <p>Our AI model instantly detects the subject and removes the background.</p>
+                </div>
+                <div class="step-connector"><i class="fa-solid fa-arrow-right"></i></div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon"><i class="fa-solid fa-download"></i></div>
+                    <h3>Download</h3>
+                    <p>Preview the result, optionally add a background color, then download.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========== IMAGE HISTORY (logged in) ========== -->
+    <section class="history-section hidden" id="historySection">
+        <div class="container">
+            <div class="section-header">
+                <h2>Your <span class="gradient-text">History</span></h2>
+                <p>Your last 20 processed images</p>
+            </div>
+            <div class="history-grid" id="historyGrid">
+                <!-- populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="glass-card contact-card">
+                <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                <h2>Get in <span class="gradient-text">Touch</span></h2>
+                <p>Have questions or feedback? We'd love to hear from you.</p>
+                <a href="mailto:hello@bgremover.ai" class="btn btn-primary btn-lg">
+                    <i class="fa-solid fa-envelope"></i> hello@bgremover.ai
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-logo">
+                <span class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                <span class="logo-text">BG<span class="logo-accent">Remover</span></span>
+            </div>
+            <p class="footer-tagline">Remove backgrounds instantly with AI.</p>
+            <div class="footer-links">
+                <a href="#hero">Home</a>
+                <a href="#features">Features</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-social">
+                <a href="#" aria-label="Twitter" class="social-link"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" aria-label="GitHub" class="social-link"><i class="fa-brands fa-github"></i></a>
+                <a href="#" aria-label="LinkedIn" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Instagram" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+            <p class="footer-copy">&copy; 2026 BGRemover. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ========== AUTH MODAL ========== -->
+    <div class="modal-overlay hidden" id="authModal">
+        <div class="modal glass-card">
+            <button class="modal-close" id="authModalClose"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-tabs">
+                <button class="tab-btn active" id="loginTabBtn">Log in</button>
+                <button class="tab-btn" id="signupTabBtn">Sign up</button>
+            </div>
+
+            <!-- Login Form -->
+            <form class="auth-form" id="loginForm">
+                <h2 class="modal-title">Welcome back</h2>
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="your@email.com" required autocomplete="email" />
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required
+                        autocomplete="current-password" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span class="btn-text">Log in</span>
+                    <span class="btn-loader hidden"><i class="fa-solid fa-spinner fa-spin"></i></span>
+                </button>
+                <p class="form-error hidden" id="loginError"></p>
+            </form>
+
+            <!-- Signup Form -->
+            <form class="auth-form hidden" id="signupForm">
+                <h2 class="modal-title">Create your account</h2>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" placeholder="your@email.com" required autocomplete="email" />
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password <small>(min 6 chars)</small></label>
+                    <input type="password" id="signupPassword" placeholder="••••••••" required
+                        autocomplete="new-password" minlength="6" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span class="btn-text">Create account</span>
+                    <span class="btn-loader hidden"><i class="fa-solid fa-spinner fa-spin"></i></span>
+                </button>
+                <p class="form-error hidden" id="signupError"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========== TOAST NOTIFICATIONS ========== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script src="scripts/app.js"></script>
+    <script src="scripts/auth.js"></script>
+</body>
+
+</html>
